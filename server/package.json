@@ -1,0 +1,12 @@
+{
+  "name": "garage-demo-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный серверный прототип учета заказ-нарядов автосервиса",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

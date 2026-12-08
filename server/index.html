@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный прототип системы учета заказов автосервиса">
+  <link rel="icon" href="data:,">
+  <title>Гараж — учет заказов автосервиса</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Главная">
+        <span class="brand-mark">Г</span>
+        <span><strong>Гараж</strong><small>учет автосервиса</small></span>
+      </a>
+      <div class="side-label">РАБОЧЕЕ МЕСТО</div>
+      <nav class="navigation" aria-label="Основная навигация">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Обзор</button>
+        <button class="nav-item" data-view="orders"><span class="nav-icon">▤</span>Заказ-наряды<span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span>Клиенты</button>
+        <button class="nav-item" data-view="vehicles"><span class="nav-icon">▰</span>Автомобили</button>
+        <button class="nav-item" data-view="services"><span class="nav-icon">⚙</span>Работы и услуги</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><span class="demo-dot"></span><span>Учебная версия<br><small>данные хранятся в файле проекта</small></span></div>
+        <div class="profile"><span class="avatar">МП</span><span><strong>Мастер-приемщик</strong><small>рабочее место</small></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumb"><span>Автосервис</span><b>/</b><strong id="crumb-title">Обзор</strong></div>
+        <div class="top-actions">
+          <span class="today" id="today-label"></span>
+          <button class="button button-primary" id="create-order"><span>＋</span> Новый заказ</button>
+        </div>
+      </header>
+      <section id="page-content" class="page-content"></section>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header"><div><div class="eyebrow">НОВАЯ ЗАЯВКА</div><h2 id="modal-title">Создать заказ-наряд</h2></div><button class="icon-button" id="close-modal" aria-label="Закрыть">×</button></div>
+      <form id="order-form">
+        <div class="form-grid">
+          <label>Клиент<input name="customer" required placeholder="Например, Клиент 007"></label>
+          <label>Телефон<input name="phone" required placeholder="+7 (___) ___-__-__"></label>
+          <label>Автомобиль<input name="car" required placeholder="Марка, модель, год"></label>
+          <label>Госномер<input name="plate" placeholder="А000АА 000"></label>
+          <label class="span-two">Жалоба клиента<textarea name="complaint" required rows="3" placeholder="Опишите неисправность или пожелание"></textarea></label>
+          <label>Плановая дата<input name="date" type="date" required></label>
+          <label>Ответственный мастер<input name="mechanic" placeholder="Фамилия И. О."></label>
+          <label class="span-two">Планируемые работы<input name="work" placeholder="Например, диагностика ходовой части"></label>
+          <label>Ориентировочная стоимость, ₽<input name="price" type="number" min="0" step="100" value="0"></label>
+          <label>Статус<select name="status"><option>Новая</option><option>Диагностика</option><option>В работе</option><option>Ожидание запчастей</option><option>Готово</option><option>Выдано</option></select></label>
+        </div>
+        <div class="form-footer"><span>После сохранения запись появится в общем списке заказов.</span><button class="button button-primary" type="submit">Сохранить заказ</button></div>
+      </form>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
